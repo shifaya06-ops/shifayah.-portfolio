@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHIFAYAH — Freelance Portfolio | Web, UI/UX, Graphic Design & AI/ML</title>
+    <meta name="description" content="SHIFAYAH — Turning Creative Ideas Into Digital Experiences. Freelance Web Developer, Graphic Designer, UI/UX Designer, AI & ML Enthusiast, and Data Analyst.">
+    
+    <!-- Google Fonts: Syne & Cormorant Garamond for Editorial Display, Inter for Clean UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#000000',
+                        secondary: '#FFFFFF',
+                        bgMain: '#F5F5F5',
+                        textMain: '#111111',
+                        muted: '#777777',
+                    },
+                    fontFamily: {
+                        display: ['Syne', 'sans-serif'],
+                        editorial: ['Cormorant Garamond', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'spin-slow': 'spin 18s linear infinite',
+                        'marquee': 'marquee 28s linear infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --primary: #000000;
+            --secondary: #FFFFFF;
+            --bg: #F5F5F5;
+            --text: #111111;
+            --muted: #777777;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5F5F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #111111;
+            border-radius: 3px;
+        }
+
+        /* Subtle Grain Texture Overlay */
+        .grain-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9990;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Custom Cursor (Desktop Only) */
+        @media (pointer: fine) {
+            .custom-cursor-dot {
+                width: 8px;
+                height: 8px;
+                background: #000;
+                border-radius: 50%;
+                position: fixed;
+                pointer-events: none;
+                z-index: 9999;
+                transform: translate(-50%, -50%);
+                transition: width 0.2s, height 0.2s, background-color 0.2s;
+            }
+            .custom-cursor-ring {
+                width: 36px;
+                height: 36px;
+                border: 1px solid rgba(0, 0, 0, 0.45);
+                border-radius: 50%;
+                position: fixed;
+                pointer-events: none;
+                z-index: 9998;
+                transform: translate(-50%, -50%);
+                transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                            height 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                            border-color 0.3s, background-color 0.3s;
+            }
+            body.cursor-hover .custom-cursor-ring {
+                width: 60px;
+                height: 60px;
+                background-color: rgba(0, 0, 0, 0.06);
+                border-color: #000;
+            }
+            body.cursor-light .custom-cursor-dot {
+                background: #fff;
+            }
+            body.cursor-light .custom-cursor-ring {
+                border-color: rgba(255, 255, 255, 0.6);
+            }
+        }
+
+        /* Intro / Preloader Animations */
+        .preloader {
+            transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.7s ease;
+        }
+        .preloader.hidden-state {
+            transform: translateY(-100%);
+            pointer-events: none;
+        }
+        .char-reveal {
+            display: inline-block;
+            transform: translateY(115%);
+            opacity: 0;
+            transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s ease;
+        }
+        .char-reveal.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Scroll Reveal Utility */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 3D Flip Card Architecture */
+        .perspective-container {
+            perspective: 1400px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.85s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+        .flip-card-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Active Navigation Indicator */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0%;
+            height: 1.5px;
+            background-color: #000000;
+            transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .nav-link.active::after,
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Project Image Zoom */
+        .project-card:hover .project-img {
+            transform: scale(1.05);
+        }
+        .project-img {
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+        }
+    </style>
+</head>
+<body class="selection:bg-black selection:text-white">
+
+    <!-- Subtle Editorial Grain -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- Custom Cursor Elements -->
+    <div id="cursor-dot" class="custom-cursor-dot hidden md:block"></div>
+    <div id="cursor-ring" class="custom-cursor-ring hidden md:block"></div>
+
+    <!-- =================================================================
+         A. INTRO / PRELOADER SCREEN
+    ================================================================== -->
+    <div id="preloader" class="preloader fixed inset-0 z-[100] bg-black text-white flex flex-col justify-between p-6 sm:p-12 select-none" data-cursor="light">
+        <div class="flex justify-between items-center text-xs uppercase tracking-[0.25em] text-neutral-400">
+            <span>Portfolio Edition '26</span>
+            <span id="loader-percent" class="font-mono text-white">00%</span>
+        </div>
+
+        <div class="my-auto flex flex-col items-center text-center">
+            <div class="overflow-hidden py-2">
+                <h1 id="intro-brand" class="font-display font-extrabold text-5xl sm:text-7xl md:text-8xl lg:text-9xl tracking-tighter leading-none">
+                    <!-- Populated via JS for per-character reveal -->
+                </h1>
+            </div>
+            <p id="intro-sub" class="mt-4 font-editorial italic text-xl sm:text-2xl md:text-3xl text-neutral-300 opacity-0 transition-opacity duration-700">
+                Turning Creative Ideas Into Digital Experiences.
+            </p>
+
+            <!-- Minimal Progress Line -->
+            <div class="w-48 sm:w-64 h-[1px] bg-neutral-800 mt-8 overflow-hidden relative">
+                <div id="loader-bar" class="h-full bg-white w-0 transition-all duration-150 ease-out"></div>
+            </div>
+
+            <!-- Interactive Enter Button -->
+            <div id="enter-btn-wrap" class="mt-10 opacity-0 translate-y-4 transition-all duration-700 pointer-events-none">
+                <button id="enter-portfolio-btn" class="group relative inline-flex items-center gap-3 px-8 py-4 rounded-full bg-white text-black font-medium text-sm uppercase tracking-[0.2em] hover:bg-neutral-200 transition-all duration-300 cursor-pointer shadow-lg">
+                    <span>Enter Portfolio</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="flex justify-between items-center text-[11px] uppercase tracking-[0.2em] text-neutral-500">
+            <span>Web • UI/UX • Graphic • AI/ML</span>
+            <span>Based in India</span>
+        </div>
+    </div>
+
+    <!-- =================================================================
+         HEADER / NAVIGATION
+    ================================================================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-[#F5F5F5]/85 backdrop-blur-md border-b border-black/5">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+            <!-- Brand Wordmark -->
+            <a href="#home" class="font-display font-extrabold text-xl sm:text-2xl tracking-tighter text-black flex items-center gap-1.5">
+                SHIFAYAH<span class="w-1.5 h-1.5 rounded-full bg-black inline-block"></span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-xs font-medium uppercase tracking-[0.16em] text-[#111111]" aria-label="Primary Navigation">
+                <a href="#about" class="nav-link py-1">About</a>
+                <a href="#services" class="nav-link py-1">Services</a>
+                <a href="#story" class="nav-link py-1">Journey</a>
+                <a href="#skills" class="nav-link py-1">Capabilities</a>
+                <a href="#work" class="nav-link py-1">Work</a>
+            </nav>
+
+            <!-- Desktop CTA & Mobile Menu Toggle -->
+            <div class="flex items-center gap-3">
+                <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-black text-white text-xs uppercase tracking-[0.15em] font-medium hover:bg-neutral-800 transition-all">
+                    <span>Hire Me</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </a>
+
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden p-2.5 rounded-full border border-black/15 bg-white text-black hover:bg-black hover:text-white transition-colors">
+                    <i data-lucide="menu" id="menu-icon-open" class="w-5 h-5"></i>
+                    <i data-lucide="x" id="menu-icon-close" class="w-5 h-5 hidden"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-black/10 px-6 py-8 shadow-xl">
+            <nav class="flex flex-col space-y-5 text-lg font-display font-bold tracking-tight">
+                <a href="#home" class="mobile-nav-link hover:text-neutral-500 transition-colors">01. Home</a>
+                <a href="#about" class="mobile-nav-link hover:text-neutral-500 transition-colors">02. About Me</a>
+                <a href="#services" class="mobile-nav-link hover:text-neutral-500 transition-colors">03. Services</a>
+                <a href="#story" class="mobile-nav-link hover:text-neutral-500 transition-colors">04. Story & Experience</a>
+                <a href="#skills" class="mobile-nav-link hover:text-neutral-500 transition-colors">05. Capability Card</a>
+                <a href="#work" class="mobile-nav-link hover:text-neutral-500 transition-colors">06. Selected Work</a>
+                <a href="#contact" class="mobile-nav-link inline-flex items-center justify-center gap-2 mt-2 px-6 py-3.5 rounded-full bg-black text-white text-sm uppercase tracking-widest font-sans">
+                    Let's Work Together
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- =================================================================
+             B. HERO SECTION
+        ================================================================== -->
+        <section id="home" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto">
+            <!-- Top Status Pill -->
+            <div class="reveal-up flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-black/10">
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-black/10 text-xs font-medium tracking-wide">
+                    <span class="w-2 h-2 rounded-full bg-black animate-pulse"></span>
+                    <span>Available for Freelance & Creative Collaborations</span>
+                </div>
+                <p class="text-xs uppercase tracking-[0.2em] text-[#777777]">
+                    Creative Technologist & Designer
+                </p>
+            </div>
+
+            <!-- Oversized Display Heading -->
+            <div class="mt-8 sm:mt-12">
+                <h1 class="reveal-up font-display font-extrabold text-[12vw] sm:text-[10vw] lg:text-[8rem] leading-[0.88] tracking-[-0.04em] text-black uppercase select-none">
+                SHIFAYAH.
+            </h1>
+            </div>
+
+            <!-- Hero Grid: Bio/Tagline/CTAs + Portrait -->
+            <div class="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+                <!-- Left Column: Role, Tagline, Introduction & CTAs -->
+                <div class="lg:col-span-7 space-y-8 reveal-up">
+                    <div class="space-y-4">
+                        <p class="font-editorial italic text-3xl sm:text-4xl md:text-5xl text-black leading-tight">
+                            “Turning Creative Ideas Into Digital Experiences.”
+                        </p>
+                        <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[#777777] leading-relaxed">
+                            Freelance Web Developer &nbsp;|&nbsp; Graphic Designer &nbsp;|&nbsp; UI/UX Designer &nbsp;|&nbsp; AI & ML Enthusiast &nbsp;|&nbsp; Data Analyst
+                        </p>
+                    </div>
+
+                    <p class="text-base sm:text-lg text-[#111111]/80 max-w-2xl leading-relaxed font-normal">
+                        I craft clean, purposeful websites, expressive visual identities, intuitive user interfaces, and data-driven intelligent solutions—bridging thoughtful design aesthetics with analytical engineering.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#work" class="group inline-flex items-center gap-3 px-7 py-4 rounded-full bg-black text-white text-xs sm:text-sm font-medium uppercase tracking-[0.16em] hover:bg-neutral-800 transition-all shadow-sm">
+                            <span>View My Work</span>
+                            <i data-lucide="arrow-down-right" class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5"></i>
+                        </a>
+                        <a href="#contact" class="group inline-flex items-center gap-3 px-7 py-4 rounded-full bg-white text-black border border-black/20 text-xs sm:text-sm font-medium uppercase tracking-[0.16em] hover:border-black hover:bg-black hover:text-white transition-all">
+                            <span>Let's Work Together</span>
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Editorial Portrait Card -->
+                <div class="lg:col-span-5 reveal-up">
+                    <div class="relative rounded-3xl overflow-hidden bg-neutral-200 border border-black/10 shadow-xl group">
+                        <div class="aspect-[4/5] w-full overflow-hidden">
+                            <!-- Replace src with assets/profile.jpg when running locally -->
+                            
+                            <img
+                                src="./assets/profile.pnj.png"
+                                alt="SHIFAYAH - My Profile"
+                                class="w-full h-full object-cover"
+                            >
+                            <img 
+                                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=85" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x1000/111111/FFFFFF?text=SHIFAYAH+PORTRAIT';"
+                                alt="SHIFAYAH — Freelance Creative & Developer Portrait" 
+                                class="w-full h-full object-cover grayscale contrast-110 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                            >
+                        </div>
+                        <!-- Floating Editorial Caption Badge -->
+                        <div class="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-white/90 backdrop-blur-md border border-black/10 flex items-center justify-between">
+                            <div>
+                                <p class="font-display font-bold text-sm text-black">SHIFAYAH</p>
+                                <p class="text-[11px] uppercase tracking-widest text-[#777777]">B.Sc. AI & Machine Learning</p>
+                            </div>
+                            <span class="w-9 h-9 rounded-full bg-black text-white flex items-center justify-center">
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Minimal Editorial Marquee Divider -->
+        <div class="border-y border-black/10 bg-white py-4 overflow-hidden select-none">
+            <div class="flex whitespace-nowrap animate-marquee">
+                <div class="flex items-center gap-10 px-5 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.25em] text-black">
+                    <span>Website Development</span><span>•</span>
+                    <span>Graphic Design</span><span>•</span>
+                    <span>Social Media Creatives</span><span>•</span>
+                    <span>AI & Machine Learning</span><span>•</span>
+                    <span>Data Analytics</span><span>•</span>
+                </div>
+                <div class="flex items-center gap-10 px-5 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.25em] text-black" aria-hidden="true">
+                    <span>Website Development</span><span>•</span>
+                    <span>Graphic Design</span><span>•</span>
+                    <span>Social Media Creatives</span><span>•</span>
+                    <span>AI & Machine Learning</span><span>•</span>
+                    <span>Data Analytics</span><span>•</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================================================================
+             C. ABOUT ME SECTION
+        ================================================================== -->
+        <section id="about" class="py-20 sm:py-28 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                <!-- Section Label & Secondary Portrait -->
+                <div class="lg:col-span-5 space-y-8 reveal-up">
+                    <div class="space-y-2">
+                        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-[#777777]">01 / About Me</span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-black leading-none">
+                            Design Thinking Meets Data Intelligence.
+                        </h2>
+                    </div>
+
+                    <div class="rounded-3xl overflow-hidden border border-black/10 bg-white p-3 shadow-sm">
+                        <div class="aspect-[4/3] rounded-2xl overflow-hidden">
+                            <img 
+                                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x600/111111/FFFFFF?text=CREATIVE+STUDIO';"
+                                alt="SHIFAYAH Creative Workspace" 
+                                class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Biography, Academic Foundation & Animated Counters -->
+                <div class="lg:col-span-7 space-y-8 reveal-up">
+                    <p class="font-editorial italic text-2xl sm:text-3xl md:text-4xl text-black leading-snug">
+                        I am SHIFAYAH—a multidisciplinary creative freelancer driven by the intersection of visual storytelling, modern web engineering, and artificial intelligence.
+                    </p>
+
+                    <div class="space-y-4 text-[#111111]/80 text-base leading-relaxed">
+                        <p>
+                            Pursuing a <strong class="text-black font-semibold">B.Sc. in Artificial Intelligence and Machine Learning</strong>, I approach digital creation from two complementary angles: the human-centered empathy of UI/UX and graphic design, and the structured precision of code, data analytics, and machine learning.
+                        </p>
+                        <p>
+                            Whether building a responsive web presence, designing brand visuals and social media campaigns, or uncovering insights through Power BI and Python, my goal is to turn abstract ideas into clear, memorable digital experiences.
+                        </p>
+                    </div>
+
+                    <!-- Education & Focus Pill Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="p-5 rounded-2xl bg-white border border-black/10">
+                            <div class="flex items-center gap-3 text-black mb-2">
+                                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                                <span class="text-xs uppercase tracking-[0.18em] font-semibold text-[#777777]">Education</span>
+                            </div>
+                            <p class="font-display font-bold text-base text-black">B.Sc. Artificial Intelligence & Machine Learning</p>
+                            <p class="text-xs text-[#777777] mt-1">Foundations in algorithms, data modeling & software systems</p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-white border border-black/10">
+                            <div class="flex items-center gap-3 text-black mb-2">
+                                <i data-lucide="compass" class="w-5 h-5"></i>
+                                <span class="text-xs uppercase tracking-[0.18em] font-semibold text-[#777777]">Creative & Tech Focus</span>
+                            </div>
+                            <p class="font-display font-bold text-base text-black">Web, Brand Visuals & Applied AI</p>
+                            <p class="text-xs text-[#777777] mt-1">Editorial interfaces, visual design & analytical dashboards</p>
+                        </div>
+                    </div>
+
+                    <!-- Animated Metrics Row (Honest, accurate milestones) -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-black/10">
+                        <div>
+                            <div class="font-display font-extrabold text-3xl sm:text-4xl text-black">
+                                <span class="stat-counter" data-target="6">0</span>+
+                            </div>
+                            <p class="text-xs uppercase tracking-wider text-[#777777] mt-1">Core Disciplines</p>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-3xl sm:text-4xl text-black">
+                                <span class="stat-counter" data-target="10">0</span>+
+                            </div>
+                            <p class="text-xs uppercase tracking-wider text-[#777777] mt-1">Technical Tools</p>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-3xl sm:text-4xl text-black">
+                                <span class="stat-counter" data-target="100">0</span>%
+                            </div>
+                            <p class="text-xs uppercase tracking-wider text-[#777777] mt-1">Custom Crafted</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             D. SERVICES SECTION (6 Interactive Cards + Modal Popup)
+        ================================================================== -->
+        <section id="services" class="py-20 sm:py-28 bg-black text-white px-5 sm:px-8 lg:px-12" data-cursor="light">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-14 border-b border-white/15 reveal-up">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-neutral-400">02 / Services & Capabilities</span>
+                        <h2 class="mt-3 font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-white">
+                            What I Create.
+                        </h2>
+                    </div>
+                    <p class="text-sm sm:text-base text-neutral-400 max-w-md">
+                        Click any service card to inspect deliverables, workflow, and start a tailored project discussion.
+                    </p>
+                </div>
+
+                <!-- 6 Interactive Service Cards Grid -->
+                <div id="services-grid" class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Populated cleanly via JS so modal details stay 100% synchronized -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             E. MY STORY / EXPERIENCE TIMELINE
+        ================================================================== -->
+        <section id="story" class="py-20 sm:py-28 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto">
+            <div class="max-w-3xl reveal-up">
+                <span class="text-xs font-semibold uppercase tracking-[0.22em] text-[#777777]">03 / My Story & Experience</span>
+                <h2 class="mt-3 font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-black">
+                    Academic & Practical Journey.
+                </h2>
+                <p class="mt-4 text-base text-[#777777]">
+                    A chronological look at my education, industry internships, and hands-on technical development.
+                </p>
+            </div>
+
+            <!-- Interactive Vertical Timeline -->
+            <div class="mt-16 relative border-l-2 border-black/15 ml-3 sm:ml-6 space-y-12">
+                <!-- Timeline Item 1 -->
+                <div class="reveal-up relative pl-8 sm:pl-12 group">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-black ring-4 ring-[#F5F5F5] group-hover:scale-125 transition-transform"></span>
+                    <div class="p-6 sm:p-8 rounded-3xl bg-white border border-black/10 hover:border-black/40 transition-all shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full bg-black text-white text-[11px] font-medium uppercase tracking-widest">Academic Degree</span>
+                            <span class="text-xs font-mono text-[#777777]">Ongoing / Core Foundation</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl sm:text-2xl text-black">
+                            B.Sc. Artificial Intelligence and Machine Learning
+                        </h3>
+                        <p class="mt-3 text-sm sm:text-base text-[#111111]/80 leading-relaxed">
+                            Building a strong theoretical and practical foundation in Python programming, machine learning algorithms, statistical analysis, database systems (SQL), and intelligent problem-solving—including applied research work such as satellite imagery question answering.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="reveal-up relative pl-8 sm:pl-12 group">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white border-2 border-black ring-4 ring-[#F5F5F5] group-hover:bg-black transition-colors"></span>
+                    <div class="p-6 sm:p-8 rounded-3xl bg-white border border-black/10 hover:border-black/40 transition-all shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full bg-neutral-100 text-black border border-black/15 text-[11px] font-semibold uppercase tracking-widest">Internship</span>
+                            <span class="text-xs font-mono text-[#777777]">Litz Tech</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl sm:text-2xl text-black">
+                            Data Analytics Internship — Litz Tech
+                        </h3>
+                        <p class="mt-3 text-sm sm:text-base text-[#111111]/80 leading-relaxed">
+                            Worked with structured datasets to clean, query, and visualize actionable metrics. Developed analytical workflows using Python, SQL, and Power BI dashboards to translate raw operational numbers into clear visual reports.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="reveal-up relative pl-8 sm:pl-12 group">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white border-2 border-black ring-4 ring-[#F5F5F5] group-hover:bg-black transition-colors"></span>
+                    <div class="p-6 sm:p-8 rounded-3xl bg-white border border-black/10 hover:border-black/40 transition-all shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full bg-neutral-100 text-black border border-black/15 text-[11px] font-semibold uppercase tracking-widest">Team Experience</span>
+                            <span class="text-xs font-mono text-[#777777]">Software & Web Engineering</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl sm:text-2xl text-black">
+                            Developer Team Internship
+                        </h3>
+                        <p class="mt-3 text-sm sm:text-base text-[#111111]/80 leading-relaxed">
+                            Collaborated within a development team on frontend architecture, responsive interface implementation, debugging, and iterative feature delivery—sharpening clean code practices and cross-functional communication.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 4 -->
+                <div class="reveal-up relative pl-8 sm:pl-12 group">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white border-2 border-black ring-4 ring-[#F5F5F5] group-hover:bg-black transition-colors"></span>
+                    <div class="p-6 sm:p-8 rounded-3xl bg-white border border-black/10 hover:border-black/40 transition-all shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full bg-neutral-100 text-black border border-black/15 text-[11px] font-semibold uppercase tracking-widest">Independent Practice</span>
+                            <span class="text-xs font-mono text-[#777777]">Design & Multidisciplinary Projects</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl sm:text-2xl text-black">
+                            Creative Design & Independent Project Building
+                        </h3>
+                        <p class="mt-3 text-sm sm:text-base text-[#111111]/80 leading-relaxed">
+                            Expanded into UI/UX prototyping, graphic design, and social media visual systems alongside web development—uniting aesthetic craftsmanship with technical execution for freelance clients and personal builds.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             F. SKILLS / INTERACTIVE FLIP CAPABILITY CARD
+        ================================================================== -->
+        <section id="skills" class="py-20 sm:py-28 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Explanation -->
+                <div class="lg:col-span-5 space-y-6 reveal-up">
+                    <span class="text-xs font-semibold uppercase tracking-[0.22em] text-[#777777]">04 / Interactive Capability Card</span>
+                    <h2 class="font-display font-extrabold text-4xl sm:text-5xl tracking-tight text-black leading-tight">
+                        Technical & Creative Toolkit.
+                    </h2>
+                    <p class="text-base text-[#111111]/80 leading-relaxed">
+                        A balanced blend of development, data analytics, machine learning, and visual design skills. Click or tap the interactive card to flip between my <strong class="text-black">Technical Stack</strong> and <strong class="text-black">Creative & Analytical Focus</strong>.
+                    </p>
+
+                    <button id="flip-card-trigger" class="inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-black text-white text-xs uppercase tracking-[0.18em] font-medium hover:bg-neutral-800 transition-all">
+                        <i data-lucide="repeat" class="w-4 h-4"></i>
+                        <span>Flip Capability Card</span>
+                    </button>
+                </div>
+
+                <!-- Right 3D Interactive Flip Card -->
+                <div class="lg:col-span-7 reveal-up">
+                    <div class="perspective-container w-full h-[460px] sm:h-[430px] cursor-pointer" id="capability-card-container" role="button" tabindex="0" aria-label="Interactive Skill Card - Click to flip">
+                        <div id="capability-card-inner" class="flip-card-inner shadow-2xl rounded-3xl">
+                            
+                            <!-- FRONT FACE: Development & Data Stack -->
+                            <div class="flip-card-front bg-black text-white p-7 sm:p-10 flex flex-col justify-between border border-white/15">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <span class="text-[11px] uppercase tracking-[0.25em] text-neutral-400">Side A • Engineering & Data</span>
+                                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl mt-1">SHIFAYAH // CORE STACK</h3>
+                                    </div>
+                                    <span class="w-10 h-10 rounded-full border border-white/25 flex items-center justify-center text-xs font-mono">01/02</span>
+                                </div>
+
+                                <div class="my-auto py-4">
+                                    <p class="text-xs uppercase tracking-widest text-neutral-400 mb-4">Programming, Web & Analytics</p>
+                                    <div class="flex flex-wrap gap-2.5 sm:gap-3">
+                                        <span class="px-4 py-2 rounded-full bg-white text-black font-medium text-xs sm:text-sm">Python</span>
+                                        <span class="px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white text-xs sm:text-sm">HTML5</span>
+                                        <span class="px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white text-xs sm:text-sm">CSS3</span>
+                                        <span class="px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white text-xs sm:text-sm">JavaScript</span>
+                                        <span class="px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white text-xs sm:text-sm">SQL</span>
+                                        <span class="px-4 py-2 rounded-full bg-white text-black font-medium text-xs sm:text-sm">Machine Learning</span>
+                                        <span class="px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white text-xs sm:text-sm">Data Analytics</span>
+                                        <span class="px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white text-xs sm:text-sm">Power BI</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between pt-4 border-t border-white/15 text-xs text-neutral-400">
+                                    <span>Click card to view Design & Creative side</span>
+                                    <span class="inline-flex items-center gap-1.5 text-white font-medium">
+                                        Flip <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- BACK FACE: Design, UI/UX & Visual Craft -->
+                            <div class="flip-card-back bg-white text-black p-7 sm:p-10 flex flex-col justify-between border-2 border-black">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <span class="text-[11px] uppercase tracking-[0.25em] text-[#777777]">Side B • Design & Visual Systems</span>
+                                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl mt-1">SHIFAYAH // DESIGN LAB</h3>
+                                    </div>
+                                    <span class="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center text-xs font-mono">02/02</span>
+                                </div>
+
+                                <div class="my-auto py-4 space-y-5">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div class="p-4 rounded-2xl bg-[#F5F5F5] border border-black/10">
+                                            <h4 class="font-display font-bold text-base">UI/UX Design</h4>
+                                            <p class="text-xs text-[#777777] mt-1 leading-relaxed">
+                                                Wireframing, user flows, clean responsive layouts, and interactive prototypes focused on clarity.
+                                            </p>
+                                        </div>
+                                        <div class="p-4 rounded-2xl bg-[#F5F5F5] border border-black/10">
+                                            <h4 class="font-display font-bold text-base">Graphic Design</h4>
+                                            <p class="text-xs text-[#777777] mt-1 leading-relaxed">
+                                                Brand visuals, editorial typography, posters, and cohesive social media creative assets.
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="px-3.5 py-1.5 rounded-full bg-black text-white text-xs font-medium">UI/UX Design</span>
+                                        <span class="px-3.5 py-1.5 rounded-full bg-black text-white text-xs font-medium">Graphic Design</span>
+                                        <span class="px-3.5 py-1.5 rounded-full bg-neutral-100 border border-black/15 text-xs">Responsive Web</span>
+                                        <span class="px-3.5 py-1.5 rounded-full bg-neutral-100 border border-black/15 text-xs">Data Storytelling</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between pt-4 border-t border-black/10 text-xs text-[#777777]">
+                                    <span>Practical, project-tested capabilities</span>
+                                    <span class="inline-flex items-center gap-1.5 text-black font-semibold">
+                                        Flip Back <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                                    </span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             G. SELECTED WORK / PROJECTS SHOWCASE
+        ================================================================== -->
+        <section id="work" class="py-20 sm:py-28 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto border-t border-black/10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 reveal-up">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-[0.22em] text-[#777777]">05 / Selected Work</span>
+                    <h2 class="mt-3 font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-black">
+                        Featured Projects & Concepts.
+                    </h2>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by category">
+                    <button class="filter-btn active px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium bg-black text-white transition-all" data-filter="all">All</button>
+                    <button class="filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium bg-white text-black border border-black/15 hover:border-black transition-all" data-filter="ai">AI & Data</button>
+                    <button class="filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium bg-white text-black border border-black/15 hover:border-black transition-all" data-filter="web">Web & UI/UX</button>
+                    <button class="filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium bg-white text-black border border-black/15 hover:border-black transition-all" data-filter="design">Graphic & Social</button>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div id="projects-grid" class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+                <!-- Populated via JS with modal preview support -->
+            </div>
+        </section>
+
+        <!-- =================================================================
+             H. CONTACT / MULTI-STEP CLIENT ENQUIRY FORM
+        ================================================================== -->
+        <section id="contact" class="py-20 sm:py-28 px-5 sm:px-8 lg:px-12 max-w-5xl mx-auto">
+            <div class="rounded-[2rem] bg-white border border-black/10 p-6 sm:p-12 lg:p-14 shadow-xl reveal-up">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-semibold uppercase tracking-[0.22em] text-[#777777]">06 / Start a Project</span>
+                    <h2 class="mt-3 font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-black">
+                        Let's Build Something Remarkable.
+                    </h2>
+                    <p class="mt-3 text-sm sm:text-base text-[#777777]">
+                        Complete the 5-step project brief below so I can understand your goals, timeline, and vision before we connect.
+                    </p>
+                </div>
+
+                <!-- Step Progress Bar & Indicators -->
+                <div class="mt-10">
+                    <div class="flex items-center justify-between text-xs font-medium uppercase tracking-wider text-[#777777] mb-3">
+                        <span id="step-label">Step 1 of 5 — Service Selection</span>
+                        <span id="step-percentage" class="font-mono text-black font-semibold">20%</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-neutral-100 rounded-full overflow-hidden">
+                        <div id="form-progress-bar" class="h-full bg-black transition-all duration-500 ease-out" style="width: 20%;"></div>
+                    </div>
+                </div>
+
+                <!-- Validation Alert Box (Replaces browser alert()) -->
+                <div id="form-error-box" class="hidden mt-6 p-4 rounded-2xl bg-neutral-900 text-white text-xs sm:text-sm flex items-center gap-3" role="alert">
+                    <i data-lucide="alert-circle" class="w-5 h-5 shrink-0"></i>
+                    <span id="form-error-text">Please complete the required field to continue.</span>
+                </div>
+
+                <!-- Multi-Step Form -->
+                <form id="enquiry-form" class="mt-8" novalidate>
+                    <!-- STEP 1: Service Selection -->
+                    <div class="form-step" data-step="1">
+                        <h3 class="font-display font-bold text-xl sm:text-2xl text-black mb-5">
+                            1. What service do you need?
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="service-options-group">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="service" value="Website Development" class="peer sr-only">
+                                <div class="p-4 rounded-2xl border border-black/15 peer-checked:bg-black peer-checked:text-white peer-checked:border-black hover:border-black transition-all flex items-center justify-between">
+                                    <span class="font-medium text-sm">Website Development</span>
+                                    <i data-lucide="code-2" class="w-4 h-4 opacity-70"></i>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="service" value="UI/UX Design" class="peer sr-only">
+                                <div class="p-4 rounded-2xl border border-black/15 peer-checked:bg-black peer-checked:text-white peer-checked:border-black hover:border-black transition-all flex items-center justify-between">
+                                    <span class="font-medium text-sm">UI/UX Design</span>
+                                    <i data-lucide="layout" class="w-4 h-4 opacity-70"></i>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="service" value="Graphic Design" class="peer sr-only">
+                                <div class="p-4 rounded-2xl border border-black/15 peer-checked:bg-black peer-checked:text-white peer-checked:border-black hover:border-black transition-all flex items-center justify-between">
+                                    <span class="font-medium text-sm">Graphic Design</span>
+                                    <i data-lucide="pen-tool" class="w-4 h-4 opacity-70"></i>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="service" value="Social Media Design" class="peer sr-only">
+                                <div class="p-4 rounded-2xl border border-black/15 peer-checked:bg-black peer-checked:text-white peer-checked:border-black hover:border-black transition-all flex items-center justify-between">
+                                    <span class="font-medium text-sm">Social Media Design</span>
+                                    <i data-lucide="share-2" class="w-4 h-4 opacity-70"></i>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="service" value="AI & Machine Learning Project" class="peer sr-only">
+                                <div class="p-4 rounded-2xl border border-black/15 peer-checked:bg-black peer-checked:text-white peer-checked:border-black hover:border-black transition-all flex items-center justify-between">
+                                    <span class="font-medium text-sm">AI & Machine Learning Project</span>
+                                    <i data-lucide="cpu" class="w-4 h-4 opacity-70"></i>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="service" value="Data Analytics & Dashboard" class="peer sr-only">
+                                <div class="p-4 rounded-2xl border border-black/15 peer-checked:bg-black peer-checked:text-white peer-checked:border-black hover:border-black transition-all flex items-center justify-between">
+                                    <span class="font-medium text-sm">Data Analytics & Dashboard</span>
+                                    <i data-lucide="bar-chart-3" class="w-4 h-4 opacity-70"></i>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- STEP 2: Project Description -->
+                    <div class="form-step hidden" data-step="2">
+                        <h3 class="font-display font-bold text-xl sm:text-2xl text-black mb-2">
+                            2. Describe your project
+                        </h3>
+                        <p class="text-xs sm:text-sm text-[#777777] mb-5">
+                            Share your objectives, target audience, key features, or any visual references you have in mind.
+                        </p>
+                        <textarea 
+                            id="project-description" 
+                            name="description" 
+                            rows="5" 
+                            placeholder="Example: I need a minimalist portfolio website with responsive layouts and a clean brand identity..."
+                            class="w-full p-4 rounded-2xl bg-[#F5F5F5] border border-black/15 focus:border-black focus:bg-white focus:outline-none text-sm text-black transition-all"
+                        ></textarea>
+                    </div>
+
+                    <!-- STEP 3: Budget Range -->
+                    <div class="form-step hidden" data-step="3">
+                        <h3 class="font-display font-bold text-xl sm:text-2xl text-black mb-5">
+                            3. Estimated budget range
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="budget" value="Starter / Small Scope ($150 – $400)" class="peer sr-only">
+                                <div class="p-4 rounded-2xl border border-black/15 peer-checked:bg-black peer-checked:text-white peer-checked:border-black hover:border-black transition-all">
+                                    <p class="font-display font-bold text-base">$150 – $400</p>
+                                    <p class="text-xs opacity-75 mt-1">Single-page site, graphic pack, or focused analysis</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="budget" value="Standard Project ($400 – $900)" class="peer sr-only">
+                                <div class="p-4 rounded-2xl border border-black/15 peer-checked:bg-black peer-checked:text-white peer-checked:border-black hover:border-black transition-all">
+                                    <p class="font-display font-bold text-base">$400 – $900</p>
+                                    <p class="text-xs opacity-75 mt-1">Multi-page website, UI/UX prototype, or BI dashboard</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="budget" value="Comprehensive Build ($900 – $2,000+)" class="peer sr-only">
+                                <div class="p-4 rounded-2xl border border-black/15 peer-checked:bg-black peer-checked:text-white peer-checked:border-black hover:border-black transition-all">
+                                    <p class="font-display font-bold text-base">$900 – $2,000+</p>
+                                    <p class="text-xs opacity-75 mt-1">Full custom web experience, brand system, or ML solution</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="budget" value="Flexible / Let's Discuss" class="peer sr-only">
+                                <div class="p-4 rounded-2xl border border-black/15 peer-checked:bg-black peer-checked:text-white peer-checked:border-black hover:border-black transition-all">
+                                    <p class="font-display font-bold text-base">Flexible / Open</p>
+                                    <p class="text-xs opacity-75 mt-1">We can define scope and quote after initial call</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- STEP 4: Expected Timeline -->
+                    <div class="form-step hidden" data-step="4">
+                        <h3 class="font-display font-bold text-xl sm:text-2xl text-black mb-5">
+                            4. What is your expected timeline?
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="timeline" value="Urgent (1 – 2 Weeks)" class="peer sr-only">
+                                <div class="p-4 rounded-2xl border border-black/15 peer-checked:bg-black peer-checked:text-white peer-checked:border-black hover:border-black transition-all">
+                                    <p class="font-display font-bold text-base">1 – 2 Weeks</p>
+                                    <p class="text-xs opacity-75 mt-1">Fast-track creative or landing page delivery</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="timeline" value="Standard (2 – 4 Weeks)" class="peer sr-only">
+                                <div class="p-4 rounded-2xl border border-black/15 peer-checked:bg-black peer-checked:text-white peer-checked:border-black hover:border-black transition-all">
+                                    <p class="font-display font-bold text-base">2 – 4 Weeks</p>
+                                    <p class="text-xs opacity-75 mt-1">Balanced pace for design, build & revisions</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="timeline" value="Extended (1 – 2 Months)" class="peer sr-only">
+                                <div class="p-4 rounded-2xl border border-black/15 peer-checked:bg-black peer-checked:text-white peer-checked:border-black hover:border-black transition-all">
+                                    <p class="font-display font-bold text-base">1 – 2 Months</p>
+                                    <p class="text-xs opacity-75 mt-1">In-depth multi-phase product or ML workflow</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="timeline" value="Flexible Schedule" class="peer sr-only">
+                                <div class="p-4 rounded-2xl border border-black/15 peer-checked:bg-black peer-checked:text-white peer-checked:border-black hover:border-black transition-all">
+                                    <p class="font-display font-bold text-base">Flexible Schedule</p>
+                                    <p class="text-xs opacity-75 mt-1">No strict deadline yet</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- STEP 5: Contact Details & Final Review -->
+                    <div class="form-step hidden" data-step="5">
+                        <h3 class="font-display font-bold text-xl sm:text-2xl text-black mb-5">
+                            5. Your Contact Details & Brief Review
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                            <div>
+                                <label for="client-name" class="block text-xs uppercase tracking-wider font-semibold text-[#777777] mb-1.5">Full Name *</label>
+                                <input type="text" id="client-name" name="name" placeholder="Your Name" class="w-full p-3.5 rounded-xl bg-[#F5F5F5] border border-black/15 focus:border-black focus:bg-white focus:outline-none text-sm">
+                            </div>
+                            <div>
+                                <label for="client-email" class="block text-xs uppercase tracking-wider font-semibold text-[#777777] mb-1.5">Email Address *</label>
+                                <input type="email" id="client-email" name="email" placeholder="you@example.com" class="w-full p-3.5 rounded-xl bg-[#F5F5F5] border border-black/15 focus:border-black focus:bg-white focus:outline-none text-sm">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label for="client-phone" class="block text-xs uppercase tracking-wider font-semibold text-[#777777] mb-1.5">Phone / WhatsApp / LinkedIn (Optional)</label>
+                                <input type="text" id="client-phone" name="contactExtra" placeholder="+91 ... or linkedin.com/in/..." class="w-full p-3.5 rounded-xl bg-[#F5F5F5] border border-black/15 focus:border-black focus:bg-white focus:outline-none text-sm">
+                            </div>
+                        </div>
+
+                        <!-- Live Summary Review Box -->
+                        <div class="p-5 rounded-2xl bg-[#F5F5F5] border border-black/10 space-y-2 text-xs sm:text-sm">
+                            <p class="font-display font-bold uppercase tracking-wider text-xs text-black mb-2">Project Enquiry Summary</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                <div><span class="text-[#777777]">Service:</span> <strong id="review-service" class="text-black">—</strong></div>
+                                <div><span class="text-[#777777]">Budget:</span> <strong id="review-budget" class="text-black">—</strong></div>
+                                <div><span class="text-[#777777]">Timeline:</span> <strong id="review-timeline" class="text-black">—</strong></div>
+                            </div>
+                            <div class="pt-1">
+                                <span class="text-[#777777]">Brief:</span> <span id="review-description" class="text-black italic">—</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Controls -->
+                    <div id="form-nav-controls" class="mt-8 pt-6 border-t border-black/10 flex items-center justify-between gap-4">
+                        <button type="button" id="prev-step-btn" class="hidden inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-black/20 text-xs uppercase tracking-widest font-medium text-black hover:bg-black hover:text-white transition-all">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                            <span>Previous</span>
+                        </button>
+
+                        <div class="ml-auto flex items-center gap-3">
+                            <button type="button" id="next-step-btn" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-black text-white text-xs uppercase tracking-widest font-medium hover:bg-neutral-800 transition-all">
+                                <span>Next Step</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+
+                            <button type="submit" id="submit-enquiry-btn" class="hidden inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-black text-white text-xs uppercase tracking-widest font-medium hover:bg-neutral-800 transition-all shadow-md">
+                                <span>Prepare & Send Enquiry</span>
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Transparent Submission / Email Dispatch Screen (Honest handling without fake backend claims) -->
+                <div id="form-dispatch-screen" class="hidden mt-8 p-6 sm:p-8 rounded-3xl bg-black text-white space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-full bg-white text-black flex items-center justify-center shrink-0">
+                            <i data-lucide="mail-check" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-xl sm:text-2xl">Your Project Brief is Ready to Send</h3>
+                            <p class="text-xs sm:text-sm text-neutral-300 mt-1 leading-relaxed">
+                                Since this portfolio runs as a static frontend site (without an external database connected yet), click below to open your email client pre-filled with your structured brief—or copy the formatted brief to send directly.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-white/10 border border-white/15 font-mono text-xs text-neutral-200 whitespace-pre-wrap" id="formatted-brief-output"></div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a id="mailto-dispatch-link" href="#" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white text-black text-xs uppercase tracking-widest font-semibold hover:bg-neutral-200 transition-all">
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                            <span>Open in Email App</span>
+                        </a>
+                        <button type="button" id="copy-brief-btn" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/30 text-white text-xs uppercase tracking-widest font-medium hover:bg-white/10 transition-all">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            <span id="copy-brief-label">Copy Brief Text</span>
+                        </button>
+                        <button type="button" id="reset-form-btn" class="ml-auto text-xs uppercase tracking-widest text-neutral-400 hover:text-white underline">
+                            Start New Enquiry
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =================================================================
+         I. FOOTER
+    ================================================================== -->
+    <footer class="bg-black text-white pt-20 pb-12 px-5 sm:px-8 lg:px-12" data-cursor="light">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-10 pb-16 border-b border-white/15">
+                <div>
+                    <p class="text-xs uppercase tracking-[0.25em] text-neutral-400 mb-3">Ready to collaborate?</p>
+                    <h2 class="font-display font-extrabold text-5xl sm:text-7xl lg:text-8xl tracking-tighter leading-none">
+                        SHIFAYAH.
+                    </h2>
+                    <p class="mt-4 font-editorial italic text-xl sm:text-2xl text-neutral-300">
+                        Turning Creative Ideas Into Digital Experiences.
+                    </p>
+                </div>
+
+                <!-- Social & Contact Links -->
+                <div class="flex flex-wrap gap-3">
+                    <a href="mailto:hello@shifayah design" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-black text-xs uppercase tracking-widest font-semibold hover:bg-neutral-200 transition-all">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                        <span>Email</span>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/20 text-xs uppercase tracking-widest hover:bg-white hover:text-black transition-all">
+                        <i data-lucide="instagram" class="w-4 h-4"></i>
+                        <span>Instagram</span>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/20 text-xs uppercase tracking-widest hover:bg-white hover:text-black transition-all">
+                        <i data-lucide="linkedin" class="w-4 h-4"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/20 text-xs uppercase tracking-widest hover:bg-white hover:text-black transition-all">
+                        <i data-lucide="github" class="w-4 h-4"></i>
+                        <span>GitHub</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-400">
+                <p>© <span id="current-year">2026</span> SHIFAYAH. All rights reserved.</p>
+                <button id="back-to-top" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 text-white hover:bg-white hover:text-black transition-all uppercase tracking-widest text-[11px]">
+                    <span>Back to Top</span>
+                    <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =================================================================
+         REUSABLE MODAL FOR SERVICE DETAILS & PROJECT PREVIEWS
+    ================================================================== -->
+    <div id="detail-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="relative w-full max-w-2xl rounded-3xl bg-white text-black p-6 sm:p-10 shadow-2xl border border-black/10 max-h-[90vh] overflow-y-auto">
+            <button id="close-modal-btn" aria-label="Close modal" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-[#F5F5F5] hover:bg-black hover:text-white flex items-center justify-center transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <span id="modal-badge" class="inline-block px-3 py-1 rounded-full bg-black text-white text-[11px] uppercase tracking-widest font-medium">
+                Category
+            </span>
+
+            <h3 id="modal-title" class="mt-4 font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-black">
+                Modal Title
+            </h3>
+
+            <div id="modal-image-wrap" class="hidden mt-5 rounded-2xl overflow-hidden border border-black/10 aspect-video bg-neutral-100">
+                <img id="modal-image" src="" alt="" class="w-full h-full object-cover">
+            </div>
+
+            <p id="modal-description" class="mt-5 text-sm sm:text-base text-[#111111]/85 leading-relaxed">
+                Description goes here.
+            </p>
+
+            <div id="modal-highlights-wrap" class="mt-6 pt-5 border-t border-black/10">
+                <p class="text-xs uppercase tracking-widest font-semibold text-[#777777] mb-3" id="modal-highlights-label">Key Deliverables & Scope</p>
+                <ul id="modal-highlights" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-black"></ul>
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-center justify-end gap-3">
+                <button type="button" id="modal-secondary-close" class="px-5 py-3 rounded-full border border-black/20 text-xs uppercase tracking-widest font-medium hover:bg-neutral-100 transition-colors">
+                    Close
+                </button>
+                <a href="#contact" id="modal-cta-btn" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-black text-white text-xs uppercase tracking-widest font-medium hover:bg-neutral-800 transition-all">
+                    <span>Discuss a Project</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================
+         VANILLA JAVASCRIPT APPLICATION LOGIC
+    ================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Lucide Icons
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+
+            // Set dynamic year
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            /* -------------------------------------------------------------
+               1. INTRO / PRELOADER EXPERIENCE
+            -------------------------------------------------------------- */
+            const preloader = document.getElementById('preloader');
+            const introBrand = document.getElementById('intro-brand');
+            const introSub = document.getElementById('intro-sub');
+            const loaderBar = document.getElementById('loader-bar');
+            const loaderPercent = document.getElementById('loader-percent');
+            const enterBtnWrap = document.getElementById('enter-btn-wrap');
+            const enterBtn = document.getElementById('enter-portfolio-btn');
+
+            const brandText = "SHIFAYAH.";
+            introBrand.innerHTML = brandText.split('').map(char => `<span class="char-reveal">${char}</span>`).join('');
+            const charSpans = introBrand.querySelectorAll('.char-reveal');
+
+            // Staggered character reveal
+            charSpans.forEach((span, idx) => {
+                setTimeout(() => {
+                    span.classList.add('active');
+                }, 120 + idx * 65);
+            });
+
+            setTimeout(() => {
+                introSub.classList.remove('opacity-0');
+            }, 650);
+
+            // Simulated smooth loading bar
+            let progress = 0;
+            const loadInterval = setInterval(() => {
+                progress += Math.floor(Math.random() * 14) + 8;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(loadInterval);
+                    enterBtnWrap.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+                }
+                loaderBar.style.width = `${progress}%`;
+                loaderPercent.textContent = `${String(progress).padStart(2, '0')}%`;
+            }, 90);
+
+            const dismissPreloader = () => {
+                preloader.classList.add('hidden-state');
+                document.body.style.overflow = '';
+            };
+
+            enterBtn.addEventListener('click', dismissPreloader);
+
+            /* -------------------------------------------------------------
+               2. CUSTOM CURSOR (DESKTOP)
+            -------------------------------------------------------------- */
+            const cursorDot = document.getElementById('cursor-dot');
+            const cursorRing = document.getElementById('cursor-ring');
+
+            if (window.matchMedia('(pointer: fine)').matches && cursorDot && cursorRing) {
+                let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+                window.addEventListener('mousemove', (e) => {
+                    mouseX = e.clientX;
+                    mouseY = e.clientY;
+                    cursorDot.style.left = `${mouseX}px`;
+                    cursorDot.style.top = `${mouseY}px`;
+
+                    // Detect dark sections
+                    const darkTarget = e.target.closest('[data-cursor="light"]');
+                    if (darkTarget) {
+                        document.body.classList.add('cursor-light');
+                    } else {
+                        document.body.classList.remove('cursor-light');
+                    }
+                });
+
+                const animateCursor = () => {
+                    ringX += (mouseX - ringX) * 0.18;
+                    ringY += (mouseY - ringY) * 0.18;
+                    cursorRing.style.left = `${ringX}px`;
+                    cursorRing.style.top = `${ringY}px`;
+                    requestAnimationFrame(animateCursor);
+                };
+                animateCursor();
+
+                // Hover enlargement on interactive elements
+                document.addEventListener('mouseover', (e) => {
+                    if (e.target.closest('a, button, label, [role="button"]')) {
+                        document.body.classList.add('cursor-hover');
+                    }
+                });
+                document.addEventListener('mouseout', (e) => {
+                    if (e.target.closest('a, button, label, [role="button"]')) {
+                        document.body.classList.remove('cursor-hover');
+                    }
+                });
+            }
+
+            /* -------------------------------------------------------------
+               3. MOBILE NAVIGATION & ACTIVE SECTION TRACKING
+            -------------------------------------------------------------- */
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.toggle('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+                iconOpen.classList.toggle('hidden', !isHidden);
+                iconClose.classList.toggle('hidden', isHidden);
+            });
+
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                    iconOpen.classList.remove('hidden');
+                    iconClose.classList.add('hidden');
+                });
+            });
+
+            // Active Nav Link Observer
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+                        });
+                    }
+                });
+            }, { rootMargin: '-35% 0px -55% 0px' });
+
+            sections.forEach(sec => sectionObserver.observe(sec));
+
+            /* -------------------------------------------------------------
+               4. SCROLL REVEAL & ANIMATED COUNTERS
+            -------------------------------------------------------------- */
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal-up').forEach(el => revealObserver.observe(el));
+
+            // Animated Stats Counter
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        const target = parseInt(el.dataset.target, 10);
+                        let current = 0;
+                        const step = Math.max(1, Math.ceil(target / 35));
+                        const timer = setInterval(() => {
+                            current += step;
+                            if (current >= target) {
+                                el.textContent = target;
+                                clearInterval(timer);
+                            } else {
+                                el.textContent = current;
+                            }
+                        }, 30);
+                        counterObserver.unobserve(el);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            document.querySelectorAll('.stat-counter').forEach(c => counterObserver.observe(c));
+
+            /* -------------------------------------------------------------
+               5. SERVICES DATA & INTERACTIVE CARDS + MODAL
+            -------------------------------------------------------------- */
+            const servicesData = [
+                {
+                    num: '01',
+                    title: 'Website Development',
+                    icon: 'code-2',
+                    shortDesc: 'Responsive, high-craft websites engineered with semantic HTML, modern CSS, and interactive JavaScript.',
+                    fullDesc: 'From personal brand portfolios to bespoke business websites, I build fast, accessible, and mobile-first web experiences tailored to your visual identity and goals.',
+                    deliverables: [
+                        'Custom Responsive Web Architecture',
+                        'Smooth Micro-Interactions & Animations',
+                        'SEO-Ready Semantic Markup',
+                        'Performance & Cross-Device Optimization'
+                    ]
+                },
+                {
+                    num: '02',
+                    title: 'Graphic Design',
+                    icon: 'pen-tool',
+                    shortDesc: 'Minimalist editorial graphics, brand collateral, posters, and visual storytelling assets with strong typographic hierarchy.',
+                    fullDesc: 'Thoughtful visual communication that balances clean grids, contrast, and modern typography so your brand stands out clearly across digital and print formats.',
+                    deliverables: [
+                        'Brand Visual Identity & Typography Systems',
+                        'Editorial Posters & Event Collateral',
+                        'Presentation & Pitch Deck Visuals',
+                        'Custom Digital Illustrations & Layouts'
+                    ]
+                },
+                {
+                    num: '03',
+                    title: 'UI/UX Design',
+                    icon: 'layout',
+                    shortDesc: 'User-centered interface design, wireframing, and interactive prototypes focused on clarity and effortless navigation.',
+                    fullDesc: 'I structure intuitive user journeys and clean design systems before a single line of production code is written—ensuring every screen feels purposeful.',
+                    deliverables: [
+                        'User Flows & Information Architecture',
+                        'Low & High-Fidelity Wireframes',
+                        'Interactive Clickable Prototypes',
+                        'Responsive Design Systems & Style Guides'
+                    ]
+                },
+                {
+                    num: '04',
+                    title: 'Social Media Design',
+                    icon: 'share-2',
+                    shortDesc: 'Cohesive carousel series, promotional banners, and campaign templates crafted for modern social platforms.',
+                    fullDesc: 'Elevate your digital presence with scroll-stopping, consistent social media visuals designed to communicate value at a glance.',
+                    deliverables: [
+                        'Instagram & LinkedIn Carousel Templates',
+                        'Launch & Campaign Visual Kits',
+                        'Story & Highlight Cover Systems',
+                        'Consistent Brand Grid Aesthetics'
+                    ]
+                },
+                {
+                    num: '05',
+                    title: 'AI & Machine Learning Projects',
+                    icon: 'cpu',
+                    shortDesc: 'Applied machine learning prototypes, computer vision experiments, and intelligent Python workflows.',
+                    fullDesc: 'Grounded in my B.Sc. in Artificial Intelligence & Machine Learning, I develop practical ML models, data pipelines, and intelligent proof-of-concept applications.',
+                    deliverables: [
+                        'Supervised & Unsupervised ML Models',
+                        'Image & Remote Sensing Analysis (e.g., SatQuery AI)',
+                        'Data Preprocessing & Feature Engineering',
+                        'Model Evaluation & Documentation'
+                    ]
+                },
+                {
+                    num: '06',
+                    title: 'Data Analytics',
+                    icon: 'bar-chart-3',
+                    shortDesc: 'Transforming raw datasets into actionable clarity using Python, SQL, and interactive Power BI dashboards.',
+                    fullDesc: 'Drawing from hands-on internship experience in data analytics, I clean, query, and visualize complex datasets into clear executive dashboards.',
+                    deliverables: [
+                        'Interactive Power BI Dashboards',
+                        'SQL Querying & Data Cleaning',
+                        'Exploratory Data Analysis (Python)',
+                        'KPI Reporting & Visual Insights'
+                    ]
+                }
+            ];
+
+            const servicesGrid = document.getElementById('services-grid');
+            servicesGrid.innerHTML = servicesData.map((srv, idx) => `
+                <article 
+                    class="service-card group p-7 sm:p-8 rounded-3xl bg-neutral-900/90 border border-white/10 hover:border-white hover:bg-white hover:text-black transition-all duration-500 flex flex-col justify-between cursor-pointer"
+                    data-service-index="${idx}"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Inspect ${srv.title} details"
+                >
+                    <div>
+                        <div class="flex items-center justify-between mb-8">
+                            <span class="font-mono text-xs uppercase tracking-widest text-neutral-400 group-hover:text-neutral-600 transition-colors">
+                                / ${srv.num}
+                            </span>
+                            <div class="w-11 h-11 rounded-2xl bg-white/10 group-hover:bg-black group-hover:text-white flex items-center justify-center transition-colors">
+                                <i data-lucide="${srv.icon}" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl tracking-tight mb-3">
+                            ${srv.title}
+                        </h3>
+                        <p class="text-sm text-neutral-400 group-hover:text-neutral-700 leading-relaxed transition-colors">
+                            ${srv.shortDesc}
+                        </p>
+                    </div>
+
+                    <div class="mt-8 pt-5 border-t border-white/10 group-hover:border-black/15 flex items-center justify-between text-xs uppercase tracking-widest font-semibold">
+                        <span>Explore Details</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                    </div>
+                </article>
+            `).join('');
+
+            if (window.lucide) lucide.createIcons();
+
+            /* -------------------------------------------------------------
+               6. INTERACTIVE 3D FLIP CAPABILITY CARD
+            -------------------------------------------------------------- */
+            const flipContainer = document.getElementById('capability-card-container');
+            const flipInner = document.getElementById('capability-card-inner');
+            const flipBtn = document.getElementById('flip-card-trigger');
+
+            const toggleCardFlip = () => {
+                flipInner.classList.toggle('is-flipped');
+            };
+
+            flipContainer.addEventListener('click', toggleCardFlip);
+            flipBtn.addEventListener('click', toggleCardFlip);
+            flipContainer.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleCardFlip();
+                }
+            });
+
+            /* -------------------------------------------------------------
+               7. SELECTED WORK / PROJECTS SHOWCASE + FILTERING
+            -------------------------------------------------------------- */
+            const projectsData = [
+                {
+                    title: 'SatQuery AI — Satellite Image Question Answering',
+                    category: 'AI & Machine Learning Project',
+                    filterTag: 'ai',
+                    image: './assets/satquery-project.png.jpeg',
+                    fallback: 'https://placehold.co/1000x700/111111/FFFFFF?text=SatQuery+AI+Project',
+                    shortDesc: 'An intelligent visual question-answering system designed to interpret high-resolution satellite imagery and answer natural-language spatial queries.',
+                    fullDesc: 'SatQuery AI bridges computer vision and natural language processing to analyze remote sensing imagery. Users can query land-use features, urban structures, and environmental patterns directly from satellite scenes.',
+                    highlights: [
+                        'Multimodal Vision-Language Architecture',
+                        'Satellite Scene Feature Recognition',
+                        'Python & Deep Learning Pipeline',
+                        'Academic & Research Implementation'
+                    ]
+                },
+                {
+                    title: 'Editorial Studio Web Experience',
+                    category: 'Website Development',
+                    filterTag: 'web',
+                    image: './assets/web-project.png.jpg',
+                    fallback: 'https://placehold.co/1000x700/111111/FFFFFF?text=Editorial+Web+Development',
+                    shortDesc: 'A responsive, high-contrast web architecture combining oversized typography, fluid scroll reveals, and modular content blocks.',
+                    fullDesc: 'Engineered with semantic HTML5, modern CSS layout systems, and lightweight vanilla JavaScript interactions to deliver fast load speeds and gallery-grade visual rhythm across devices.',
+                    highlights: [
+                        '100% Responsive Mobile-First Layout',
+                        'Intersection Observer Scroll Animations',
+                        'Accessible Navigation & Interactive Modals',
+                        'Clean, Maintainable Vanilla Codebase'
+                    ]
+                },
+                {
+                    title: 'Minimalist FinTech & Task UI/UX Concept',
+                    category: 'UI/UX Design Concept',
+                    filterTag: 'web',
+                    image: './assets/uiux-project.png.jpg.jpg',
+                    fallback: 'https://placehold.co/1000x700/111111/FFFFFF?text=UI+UX+Design+Concept',
+                    shortDesc: 'End-to-end interface system focusing on cognitive clarity, clean card hierarchy, and frictionless user onboarding.',
+                    fullDesc: 'A conceptual mobile and web interface exploration designed to simplify daily workflows through structured monochrome contrast, clear typography, and intuitive gesture targets.',
+                    highlights: [
+                        'Wireframes & Interactive User Flows',
+                        'Modular Component Library',
+                        'High-Contrast Accessibility Focus',
+                        'Responsive Mobile & Desktop Views'
+                    ]
+                },
+                {
+                    title: 'Monochrome Brand Identity & Poster Series',
+                    category: 'Graphic Design Samples',
+                    filterTag: 'design',
+                    image: './assets/graphic-project.png.jpg',
+                    fallback: 'https://placehold.co/1000x700/111111/FFFFFF?text=Graphic+Design+Samples',
+                    shortDesc: 'Editorial print and digital poster compositions exploring Swiss grid discipline, expressive display type, and visual balance.',
+                    fullDesc: 'A curated collection of graphic design explorations showcasing typography hierarchy, negative space, and cohesive visual identity systems.',
+                    highlights: [
+                        'Swiss-Inspired Grid Systems',
+                        'Custom Display Typography Pairing',
+                        'Print & Digital Collateral Layouts',
+                        'Cohesive Visual Identity Guidelines'
+                    ]
+                },
+                {
+                    title: 'Creative Campaign & Carousel Visual System',
+                    category: 'Social Media Creative Designs',
+                    filterTag: 'design',
+                    pdf: './assets/social-media-creatives.pdf.pdf',
+                    fallback: 'https://placehold.co/1000x700/111111/FFFFFF?text=Social+Media+Creatives',
+                    shortDesc: 'Modular social media storytelling templates engineered for educational carousels, product launches, and brand consistency.',
+                    fullDesc: 'Designed to maximize readability and visual cohesion across Instagram and LinkedIn feeds with reusable layout grids and bold typographic hooks.',
+                    highlights: [
+                        'Multi-Slide Educational Carousels',
+                        'Consistent Brand Visual Language',
+                        'High-Legibility Mobile Typography',
+                        'Adaptable Campaign Templates'
+                    ]
+                },
+                {
+                    title: 'Operational KPI & Sales Insights Dashboard',
+                    category: 'Data Analytics Dashboard',
+                    filterTag: 'ai',
+                    image: './assets/data-analytics-dashboard.png.jpg',
+                    fallback: 'https://placehold.co/1000x700/111111/FFFFFF?text=Data+Analytics+Dashboard',
+                    shortDesc: 'Interactive Power BI and Python analytics dashboard transforming multi-dimensional operational data into executive KPIs.',
+                    fullDesc: 'Built using structured SQL querying, Python data cleaning, and Power BI visual storytelling to highlight trends, anomalies, and performance metrics clearly.',
+                    highlights: [
+                        'Interactive Drill-Down Power BI Visuals',
+                        'SQL & Python Data Preparation Pipeline',
+                        'Clean Executive KPI Cards & Trend Charts',
+                        'Actionable Business Intelligence Summary'
+                    ]
+                }
+            ];
+
+             const projectsGrid = document.getElementById('projects-grid');
+
+            const renderProjects = (filter = 'all') => {
+                const filtered = filter === 'all' 
+                    ? projectsData 
+                    : projectsData.filter(p => p.filterTag === filter);
+
+                projectsGrid.innerHTML = filtered.map((proj) => {
+                    const originalIndex = projectsData.indexOf(proj);
+                    return `
+                        <article class="project-card group rounded-3xl bg-white border border-black/10 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col justify-between">
+                            ${!proj.pdf ? `
+<div>
+    <div class="aspect-[16/11] w-full overflow-hidden bg-neutral-200 relative">
+        <img
+            src="${proj.image}"
+            onerror="this.onerror=null;this.src='${proj.fallback}';"
+            alt="${proj.title}"
+            class="project-img w-full h-full object-cover grayscale group-hover:grayscale-0"
+            loading="lazy"
+        >
+        <span class="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-white text-black text-xs">
+            ${proj.category}
+        </span>
+    </div>
+` : ''}
+                               
+${proj.pdf ? `
+<div class="px-6 pb-6">
+  <div class="rounded-2xl overflow-hidden border border-gray-200 shadow-sm bg-white">
+    <iframe
+      src="${proj.pdf}"
+      width="100%"
+      height="430"
+      style="border: none; display: block;"
+      loading="lazy">
+    </iframe>
+  </div>
+
+  <a
+    href="${proj.pdf}"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="inline-block mt-4 px-6 py-3 bg-black text-white rounded-full hover:bg-gray-800 transition">
+    View Full Project PDF ↗
+  </a>
+</div>
+` : ''}
+                                <div class="p-6 sm:p-8">
+                                    <h3 class="font-display font-bold text-xl sm:text-2xl text-black group-hover:text-neutral-700 transition-colors">
+                                        ${proj.title}
+                                    </h3>
+                                    <p class="mt-3 text-sm text-[#777777] leading-relaxed">
+                                        ${proj.shortDesc}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-2 flex items-center justify-between">
+                                <button 
+                                    type="button"
+                                    data-project-index="${originalIndex}"
+                                    class="view-project-btn inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-black hover:opacity-70 transition-opacity"
+                                >
+                                    <span>View Project</span>
+                                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                                </button>
+                                <span class="w-8 h-[1px] bg-black/20 group-hover:w-14 group-hover:bg-black transition-all duration-300"></span>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                if (window.lucide) lucide.createIcons();
+            };
+
+            renderProjects('all');
+
+            // Filter button handlers
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        b.classList.remove('bg-black', 'text-white');
+                        b.classList.add('bg-white', 'text-black', 'border', 'border-black/15');
+                    });
+                    btn.classList.add('bg-black', 'text-white');
+                    btn.classList.remove('bg-white', 'text-black', 'border', 'border-black/15');
+                    renderProjects(btn.dataset.filter);
+                });
+            });
+
+            /* -------------------------------------------------------------
+               8. UNIFIED MODAL SYSTEM (SERVICES & PROJECTS)
+            -------------------------------------------------------------- */
+            const modal = document.getElementById('detail-modal');
+            const modalBadge = document.getElementById('modal-badge');
+            const modalTitle = document.getElementById('modal-title');
+            const modalImgWrap = document.getElementById('modal-image-wrap');
+            const modalImg = document.getElementById('modal-image');
+            const modalDesc = document.getElementById('modal-description');
+            const modalHighlightsLabel = document.getElementById('modal-highlights-label');
+            const modalHighlights = document.getElementById('modal-highlights');
+            const modalCtaBtn = document.getElementById('modal-cta-btn');
+
+            const openModal = ({ badge, title, image, fallback, description, highlightsLabel, highlights, preselectService }) => {
+                modalBadge.textContent = badge;
+                modalTitle.textContent = title;
+                modalDesc.textContent = description;
+                modalHighlightsLabel.textContent = highlightsLabel;
+
+                if (image) {
+                    modalImgWrap.classList.remove('hidden');
+                    modalImg.src = image;
+                    modalImg.alt = title;
+                    modalImg.onerror = () => { modalImg.src = fallback || ''; };
+                } else {
+                    modalImgWrap.classList.add('hidden');
+                }
+
+                modalHighlights.innerHTML = highlights.map(item => `
+                    <li class="flex items-start gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-black mt-2 shrink-0"></span>
+                        <span>${item}</span>
+                    </li>
+                `).join('');
+
+                // Pre-select matching service in enquiry form if clicked from a service card
+                modalCtaBtn.onclick = () => {
+                    closeModal();
+                    if (preselectService) {
+                        const radio = document.querySelector(`input[name="service"][value="${preselectService}"]`);
+                        if (radio) radio.checked = true;
+                    }
+                };
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            };
+
+            const closeModal = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            };
+
+            document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+            document.getElementById('modal-secondary-close').addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+            });
+
+            // Delegate clicks for Service Cards & Project Cards
+            document.addEventListener('click', (e) => {
+                const srvCard = e.target.closest('.service-card');
+                if (srvCard) {
+                    const srv = servicesData[Number(srvCard.dataset.serviceIndex)];
+                    openModal({
+                        badge: `Service ${srv.num}`,
+                        title: srv.title,
+                        image: null,
+                        description: srv.fullDesc,
+                        highlightsLabel: 'Included Deliverables & Approach',
+                        highlights: srv.deliverables,
+                        preselectService: srv.title
+                    });
+                }
+
+                const projBtn = e.target.closest('.view-project-btn');
+                if (projBtn) {
+                    const proj = projectsData[Number(projBtn.dataset.projectIndex)];
+                    openModal({
+                        badge: proj.category,
+                        title: proj.title,
+                        image: proj.image,
+                        fallback: proj.fallback,
+                        description: proj.fullDesc,
+                        highlightsLabel: 'Project Highlights & Architecture',
+                        highlights: proj.highlights,
+                        preselectService: null
+                    });
+                }
+            });
+
+            /* -------------------------------------------------------------
+               9. MULTI-STEP ENQUIRY FORM WITH VALIDATION & EMAIL DISPATCH
+            -------------------------------------------------------------- */
+            const form = document.getElementById('enquiry-form');
+            const steps = document.querySelectorAll('.form-step');
+            const prevBtn = document.getElementById('prev-step-btn');
+            const nextBtn = document.getElementById('next-step-btn');
+            const submitBtn = document.getElementById('submit-enquiry-btn');
+            const progressBar = document.getElementById('form-progress-bar');
+            const stepLabel = document.getElementById('step-label');
+            const stepPercentage = document.getElementById('step-percentage');
+            const errorBox = document.getElementById('form-error-box');
+            const errorText = document.getElementById('form-error-text');
+            const dispatchScreen = document.getElementById('form-dispatch-screen');
+            const navControls = document.getElementById('form-nav-controls');
+
+            let currentStep = 1;
+            const totalSteps = 5;
+
+            const stepTitles = {
+                1: 'Step 1 of 5 — Service Selection',
+                2: 'Step 2 of 5 — Project Overview',
+                3: 'Step 3 of 5 — Budget Range',
+                4: 'Step 4 of 5 — Expected Timeline',
+                5: 'Step 5 of 5 — Contact & Review'
+            };
+
+            const showError = (msg) => {
+                errorText.textContent = msg;
+                errorBox.classList.remove('hidden');
+            };
+
+            const hideError = () => {
+                errorBox.classList.add('hidden');
+            };
+
+            const updateReviewSummary = () => {
+                const service = form.querySelector('input[name="service"]:checked')?.value || 'Not selected';
+                const budget = form.querySelector('input[name="budget"]:checked')?.value || 'Not selected';
+                const timeline = form.querySelector('input[name="timeline"]:checked')?.value || 'Not selected';
+                const desc = document.getElementById('project-description').value.trim() || 'No description provided';
+
+                document.getElementById('review-service').textContent = service;
+                document.getElementById('review-budget').textContent = budget;
+                document.getElementById('review-timeline').textContent = timeline;
+                document.getElementById('review-description').textContent = desc;
+            };
+
+            const updateStepUI = () => {
+                hideError();
+                steps.forEach(s => {
+                    s.classList.toggle('hidden', Number(s.dataset.step) !== currentStep);
+                });
+
+                const pct = Math.round((currentStep / totalSteps) * 100);
+                progressBar.style.width = `${pct}%`;
+                stepLabel.textContent = stepTitles[currentStep];
+                stepPercentage.textContent = `${pct}%`;
+
+                prevBtn.classList.toggle('hidden', currentStep === 1);
+                nextBtn.classList.toggle('hidden', currentStep === totalSteps);
+                submitBtn.classList.toggle('hidden', currentStep !== totalSteps);
+
+                if (currentStep === totalSteps) {
+                    updateReviewSummary();
+                }
+            };
+
+            const validateCurrentStep = () => {
+                hideError();
+                if (currentStep === 1) {
+                    if (!form.querySelector('input[name="service"]:checked')) {
+                        showError('Please select a service you are interested in.');
+                        return false;
+                    }
+                } else if (currentStep === 2) {
+                    const desc = document.getElementById('project-description').value.trim();
+                    if (desc.length < 10) {
+                        showError('Please share a brief description of your project (at least 10 characters).');
+                        return false;
+                    }
+                } else if (currentStep === 3) {
+                    if (!form.querySelector('input[name="budget"]:checked')) {
+                        showError('Please select an estimated budget range.');
+                        return false;
+                    }
+                } else if (currentStep === 4) {
+                    if (!form.querySelector('input[name="timeline"]:checked')) {
+                        showError('Please choose your expected project timeline.');
+                        return false;
+                    }
+                } else if (currentStep === 5) {
+                    const name = document.getElementById('client-name').value.trim();
+                    const email = document.getElementById('client-email').value.trim();
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!name) {
+                        showError('Please enter your name.');
+                        return false;
+                    }
+                    if (!emailRegex.test(email)) {
+                        showError('Please enter a valid email address.');
+                        return false;
+                    }
+                }
+                return true;
+            };
+
+            nextBtn.addEventListener('click', () => {
+                if (validateCurrentStep() && currentStep < totalSteps) {
+                    currentStep++;
+                    updateStepUI();
+                }
+            });
+
+            prevBtn.addEventListener('click', () => {
+                if (currentStep > 1) {
+                    currentStep--;
+                    updateStepUI();
+                }
+            });
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!validateCurrentStep()) return;
+
+                const service = form.querySelector('input[name="service"]:checked').value;
+                const description = document.getElementById('project-description').value.trim();
+                const budget = form.querySelector('input[name="budget"]:checked').value;
+                const timeline = form.querySelector('input[name="timeline"]:checked').value;
+                const name = document.getElementById('client-name').value.trim();
+                const email = document.getElementById('client-email').value.trim();
+                const extra = document.getElementById('client-phone').value.trim() || 'N/A';
+
+                const formattedBrief = 
+`PROJECT ENQUIRY — SHIFAYAH
+----------------------------------------
+Client Name : ${name}
+Client Email: ${email}
+Extra Contact: ${extra}
+Service     : ${service}
+Budget Range: ${budget}
+Timeline    : ${timeline}
+
+Project Brief:
+${description}`;
+
+                document.getElementById('formatted-brief-output').textContent = formattedBrief;
+
+                const subject = encodeURIComponent(`Project Enquiry: ${service} — ${name}`);
+                const body = encodeURIComponent(formattedBrief);
+                document.getElementById('mailto-dispatch-link').href = `mailto:hello@Shifayah.design?subject=${subject}&body=${body}`;
+
+                form.classList.add('hidden');
+                dispatchScreen.classList.remove('hidden');
+            });
+
+            // Copy brief text using execCommand fallback
+            document.getElementById('copy-brief-btn').addEventListener('click', () => {
+                const text = document.getElementById('formatted-brief-output').textContent;
+                const tempArea = document.createElement('textarea');
+                tempArea.value = text;
+                document.body.appendChild(tempArea);
+                tempArea.select();
+                try {
+                    document.execCommand('copy');
+                    const label = document.getElementById('copy-brief-label');
+                    label.textContent = 'Copied to Clipboard!';
+                    setTimeout(() => { label.textContent = 'Copy Brief Text'; }, 2500);
+                } catch (err) {
+                    showError('Unable to copy automatically. Please select and copy the text manually.');
+                }
+                document.body.removeChild(tempArea);
+            });
+
+            document.getElementById('reset-form-btn').addEventListener('click', () => {
+                form.reset();
+                currentStep = 1;
+                updateStepUI();
+                dispatchScreen.classList.add('hidden');
+                form.classList.remove('hidden');
+            });
+
+            /* -------------------------------------------------------------
+               10. BACK TO TOP BUTTON
+            -------------------------------------------------------------- */
+            document.getElementById('back-to-top').addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
